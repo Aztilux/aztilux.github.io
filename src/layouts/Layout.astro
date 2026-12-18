@@ -18,11 +18,12 @@ import Mediaplayer from "../components/Mediaplayer.astro";
         <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
         <ClientRouter />
     </head>
-    <body>
+    <body class="bg-night">
         <slot />
         <Mediaplayer transition:persist class="bottom-5 left-5 right-5" />
-        <video autoplay muted loop transition:persist  class="absolute w-full h-full object-cover -z-10">
-            <source src="/assets/background.mp4" type="video/mp4" />
+        <!-- Adapted from https://mixkit.co/free-stock-video/view-from-a-calm-beach-during-a-sunset-44498/ -->
+        <video autoplay muted loop playsinline aria-hidden="true" poster="/assets/beach.jpg" transition:persist class="fixed inset-0 w-full h-full object-cover -z-10">
+            <source media="(prefers-reduced-motion: no-preference)" src="/assets/background.mp4" type="video/mp4" />
         </video>
     </body>
 </html>

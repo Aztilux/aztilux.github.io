@@ -78,14 +78,14 @@ if (!firstTrack) return null;
         cursor: pointer;
         border-radius: 50%;
     }
-    button:hover { color: #e1a0ff; }
+    button:hover { color: var(--color-lavender); }
     .transport button { font-size: 30px; }
     #player_start {
         position: relative;
         background: white;
-        color: #281a30;
+        color: var(--color-night);
     }
-    #player_start:hover { background: #e1a0ff; }
+    #player_start:hover { background: var(--color-lavender); }
     #player_start span { font-size: 30px; }
     @media (prefers-reduced-motion: no-preference) {
         .play-glow::before {
@@ -93,13 +93,13 @@ if (!firstTrack) return null;
             position: absolute;
             inset: -2px;
             border-radius: inherit;
-            background: conic-gradient(transparent 55%, #e1a0ff, white 92%, transparent);
+            background: conic-gradient(transparent 55%, var(--color-lavender), white 92%, transparent);
             mask: radial-gradient(closest-side, transparent calc(100% - 3px), black calc(100% - 2px));
             animation: play-shine 2.8s linear infinite;
             pointer-events: none;
         }
         .play-glow {
-            box-shadow: 0 0 14px #e1a0ff99;
+            box-shadow: 0 0 14px color-mix(in srgb, var(--color-lavender) 60%, transparent);
         }
     }
     @keyframes play-shine {
@@ -117,7 +117,7 @@ if (!firstTrack) return null;
     input {
         width: 100%;
         height: 44px;
-        accent-color: #e1a0ff;
+        accent-color: var(--color-lavender);
         cursor: pointer;
         touch-action: pan-y;
     }

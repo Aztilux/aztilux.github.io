@@ -1,6 +1,6 @@
 .linear-wipe {
   display: inline-block;
-  background: linear-gradient(to right, #FFF 20%, #e1a0ff 40%, #e1a0ff 60%, #FFF 80%);
+  background: linear-gradient(to right, #FFF 20%, var(--color-lavender) 40% 60%, #FFF 80%);
   background-size: 200% auto;
   color: transparent !important;
   -webkit-background-clip: text;
@@ -21,4 +21,7 @@
 	0%, 20%, 50%, 80%, 100% {transform: translateY(0);}
 	40% {transform: translateY(-10px);}
 	60% {transform: translateY(-10px);}
+}
+@media (prefers-reduced-motion: reduce) {
+  .linear-wipe { animation: none; }
 }
