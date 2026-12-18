@@ -10,14 +10,14 @@ if (!firstTrack) return null;
 
 <div class={`player fixed z-10 mx-auto grid items-end text-white select-none ${className}`}>
     <TrackList />
-    <Card class="w-full max-w-none! col-start-1 md:max-lg:h-40 max-lg:px-4 max-lg:pt-4 max-lg:pb-2">
+    <Card class="w-full max-w-none! col-start-1 md:max-lg:h-40 max-lg:px-4 max-lg:pt-4 max-lg:pb-2 max-md:min-h-42">
         <div class="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-1 lg:grid-cols-1">
             <div class="flex items-center gap-3 lg:block lg:text-center">
                 <img id="player_art" src={firstTrack.cover} alt=""
                     class="size-12 shrink-0 rounded-xl object-cover lg:mx-auto lg:mb-4 lg:size-48"/>
                 <div class="track-info min-w-0 flex-1">
-                    <h2 class="text-lg font-bold lg:text-2xl"><span id="player_title">{firstTrack.title}</span></h2>
-                    <p class="text-xs text-gray-200 lg:text-base"><span id="player_author">{firstTrack.artist}</span></p>
+                    <h2 class="text-xl font-bold md:text-lg lg:text-2xl"><span id="player_title">{firstTrack.title}</span></h2>
+                    <p class="text-sm text-gray-200 md:text-xs lg:text-base"><span id="player_author">{firstTrack.artist}</span></p>
                 </div>
             </div>
             <div class="transport flex justify-around lg:row-start-3 lg:my-2">
@@ -27,7 +27,7 @@ if (!firstTrack) return null;
                 </button>
                 <button id="player_next" aria-label="Next track" class="material-symbols-outlined">skip_next</button>
             </div>
-            <div class="slider-row mt-1 lg:mt-3">
+            <div class="slider-row mt-4 md:mt-1 lg:mt-3">
                 <span id="current-time">0:00</span>
                 <input type="range" id="seek-bar" aria-label="Track position" value="0"/>
                 <span id="duration">0:00</span>
@@ -137,8 +137,26 @@ if (!firstTrack) return null;
         margin-top: 6px;
     }
     :is(button, input):focus-visible { outline: 2px solid white; }
-    @media (max-width: 22rem) {
-        #player_art { display: none; }
+    @media (width < 48rem) {
+        .player {
+            inset-inline: 0;
+            width: min(100% - 1.75rem, 30rem);
+        }
+        #player_art {
+            width: clamp(2.75rem, 25vw - 2.25rem, 4rem);
+            height: auto;
+            aspect-ratio: 1;
+        }
+        .transport button { width: 48px; height: 48px; font-size: 34px; }
+        #player_start { width: 54px; height: 54px; }
+        #player_start span { font-size: 36px; }
+        .slider-row { font-size: .875rem; gap: .875rem; }
+        #seek-bar { height: 48px; }
+    }
+    @media (width < 23rem) {
+        .transport button { width: 44px; }
+        #player_start { width: 50px; height: 50px; }
+        .track-info h2 { font-size: 1.125rem; }
     }
     @media (min-width: 48rem) {
         .player {
