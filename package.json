@@ -9,11 +9,11 @@
     "astro": "astro"
   },
   "dependencies": {
-    "@tailwindcss/vite": "^4.1.17",
-    "astro": "^5.16.1",
-    "tailwindcss": "^4.1.17"
+    "@tailwindcss/vite": "^4.3.5",
+    "astro": "^7.5.2",
+    "tailwindcss": "^4.3.5"
   },
   "optionalDependencies": {
-    "@rolldown/binding-linux-x64-gnu": "^1.1.0"
+    "@rolldown/binding-linux-x64-gnu": "^1.5.1"
   }
 }

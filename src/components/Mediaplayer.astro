@@ -1,16 +1,18 @@
 ---
-const { class: className } = Astro.props;
-import '../styles/styles.css';
 import Card from './Card.astro';
----
+import { tracks } from '../scripts/tracks.js';
 
+const { class: className } = Astro.props;
+const [firstTrack] = tracks;
+if (!firstTrack) return null;
+---
 
 <Card class={`fixed lg:absolute lg:bottom-10 lg:left-10 lg:right-auto w-full lg:w-70 h-50 lg:h-auto text-center select-none ${className}`}>
     <div class="flex text-left itmes-center justify-center lg:block lg:text-center gap-4">
-        <img id="player_art"src="/assets/music/True Love.jpg" alt="Album Art" class="lg:block lg:mx-auto lg:w-48 lg:h-48 mb-4 rounded-xl w-15 h-15 object-cover"/>
+        <img id="player_art" src={firstTrack.cover} alt="Album Art" class="lg:block lg:mx-auto lg:w-48 lg:h-48 mb-4 rounded-xl w-15 h-15 object-cover"/>
         <div>
-            <h1 id="player_title" class="text-2xl font-bold text-white">Song Name</h1>
-            <h2 id="player_author" class="text-1xl mb-4 text-gray-200">Author</h2>
+            <h1 id="player_title" class="text-2xl font-bold text-white">{firstTrack.title}</h1>
+            <h2 id="player_author" class="text-1xl mb-4 text-gray-200">{firstTrack.artist}</h2>
         </div>
     </div>
     <div class="flex text-white items-center justify-between">
@@ -25,12 +27,4 @@ import Card from './Card.astro';
     </article>
 </Card>
 
-<script>
-    import { AudioPlayer } from '../scripts/player.js';
-
-    const player = AudioPlayer.getInstance();
-    document.addEventListener('astro:page-load', () => {
-        player.init()
-        console.log(player);
-    })
-</script>
+<script src="../scripts/player.js"></script>
