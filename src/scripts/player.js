@@ -1,9 +1,48 @@
-import { tracks } from './tracks.js';
+import { tracks, defaultVolume } from './tracks.js';
 
 // El audio sobrevive a la navegación de Astro aunque cambien los controles.
 const audio = new Audio();
 audio.preload = 'metadata';
 let index = 0;
+let volume = defaultVolume;
+let previousVolume = defaultVolume;
+let gain;
+
+function updateScroll(label) {
+    const overflow = label.offsetWidth - label.parentElement.clientWidth;
+    label.classList.toggle('scrolling', overflow > 0);
+    if (overflow > 0) {
+        label.style.setProperty('--offset', `-${overflow}px`);
+        label.style.setProperty('--duration', `${Math.max(3, overflow / 20)}s`);
+    }
+}
+
+// El ancho disponible y el del texto pueden cambiar al cargar la fuente.
+const trackObserver = new ResizeObserver(entries => {
+    for (const { target } of entries) {
+        updateScroll(target.firstElementChild ?? target);
+    }
+});
+
+// Algunos móviles ignoran los cambios en HTMLMediaElement.volume.
+audio.volume = 0.5;
+const nativeVolume = audio.volume === 0.5;
+audio.volume = volume / 100;
+
+function applyVolume() {
+    audio.muted = volume === 0;
+    if (nativeVolume) {
+        audio.volume = volume / 100;
+    } else if (window.AudioContext) {
+        if (!gain) {
+            const context = new AudioContext();
+            gain = context.createGain();
+            context.createMediaElementSource(audio).connect(gain).connect(context.destination);
+        }
+        gain.gain.value = volume / 100;
+        if (gain.context.state !== 'running') gain.context.resume();
+    }
+}
 
 function formatTime(seconds) {
     const minutes = Math.floor(seconds / 60);
@@ -13,6 +52,7 @@ function formatTime(seconds) {
 
 async function play() {
     try {
+        applyVolume();
         await audio.play();
     } catch (error) {
         // Cambiar de canción puede interrumpir una petición de reproducción.
@@ -26,14 +66,50 @@ function initPlayer() {
     const playButton = document.getElementById('player_start');
     if (!playButton || !tracks.length) return;
 
+    const playIcon = playButton.querySelector('span');
     const seekBar = document.getElementById('seek-bar');
     const elapsed = document.getElementById('current-time');
     const duration = document.getElementById('duration');
+    const volumeBar = document.getElementById('volume-bar');
+    const muteButton = document.getElementById('player_mute');
+    const level = document.getElementById('volume-level');
+    const titleLabel = document.getElementById('player_title');
+    const artistLabel = document.getElementById('player_author');
+    trackObserver.disconnect();
+    for (const label of [titleLabel, artistLabel]) {
+        trackObserver.observe(label);
+        trackObserver.observe(label.parentElement);
+    }
+
+    function renderVolume() {
+        volumeBar.value = volume;
+        level.textContent = `${volume}%`;
+        volumeBar.setAttribute('aria-valuetext', level.textContent);
+        muteButton.textContent = volume === 0 ? 'volume_off' : volume < 50 ? 'volume_down' : 'volume_up';
+        muteButton.setAttribute('aria-label', volume ? 'Mute' : 'Unmute');
+    }
+
+    function setVolume(value) {
+        volume = value;
+        if (volume) previousVolume = volume;
+        applyVolume();
+        renderVolume();
+    }
+
+    volumeBar.oninput = () => setVolume(volumeBar.valueAsNumber);
+    muteButton.onclick = () => setVolume(volume ? 0 : previousVolume);
+    if (!nativeVolume && !window.AudioContext) {
+        volumeBar.hidden = level.hidden = true;
+    }
 
     function renderTrack() {
         const { title, artist, cover } = tracks[index];
-        document.getElementById('player_title').textContent = title;
-        document.getElementById('player_author').textContent = artist;
+        titleLabel.textContent = title;
+        artistLabel.textContent = artist;
+        for (const label of [titleLabel, artistLabel]) {
+            label.classList.remove('scrolling');
+            updateScroll(label);
+        }
         document.getElementById('player_art').src = cover;
     }
 
@@ -45,8 +121,9 @@ function initPlayer() {
     }
 
     function renderPlayback() {
-        playButton.textContent = audio.paused ? 'play_arrow' : 'pause';
-        if (!audio.paused) playButton.classList.remove('linear-wipe', 'bounce');
+        playButton.setAttribute('aria-label', audio.paused ? 'Play' : 'Pause');
+        playIcon.textContent = audio.paused ? 'play_arrow' : 'pause';
+        if (!audio.paused) playButton.classList.remove('play-glow');
     }
 
     function changeTrack(step) {
@@ -71,6 +148,7 @@ function initPlayer() {
     audio.ontimeupdate = audio.ondurationchange = renderProgress;
 
     if (!audio.src) audio.src = tracks[index].src;
+    renderVolume();
     renderTrack();
     renderProgress();
     renderPlayback();

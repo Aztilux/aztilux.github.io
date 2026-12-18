@@ -1,3 +1,5 @@
+export const defaultVolume = 75;
+
 export const tracks = [
     {
         title: 'Trance',
