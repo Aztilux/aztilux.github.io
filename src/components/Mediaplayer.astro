@@ -1,5 +1,6 @@
 ---
 import Card from './Card.astro';
+import TrackList from './TrackList.astro';
 import { tracks, defaultVolume } from '../scripts/tracks.js';
 
 const { class: className } = Astro.props;
@@ -8,31 +9,32 @@ if (!firstTrack) return null;
 ---
 
 <div class={`player fixed z-10 mx-auto grid items-end text-white select-none ${className}`}>
-    <Card class="w-full max-w-none! md:max-[84rem]:h-40 max-[84rem]:px-4 max-[84rem]:pt-4 max-[84rem]:pb-2">
-        <div class="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-1 min-[84rem]:grid-cols-1">
-            <div class="flex items-center gap-3 min-[84rem]:block min-[84rem]:text-center">
+    <TrackList />
+    <Card class="w-full max-w-none! col-start-1 md:max-lg:h-40 max-lg:px-4 max-lg:pt-4 max-lg:pb-2">
+        <div class="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-1 lg:grid-cols-1">
+            <div class="flex items-center gap-3 lg:block lg:text-center">
                 <img id="player_art" src={firstTrack.cover} alt=""
-                    class="size-12 shrink-0 rounded-xl object-cover min-[84rem]:mx-auto min-[84rem]:mb-4 min-[84rem]:size-48"/>
+                    class="size-12 shrink-0 rounded-xl object-cover lg:mx-auto lg:mb-4 lg:size-48"/>
                 <div class="track-info min-w-0 flex-1">
-                    <h2 class="text-lg font-bold min-[84rem]:text-2xl"><span id="player_title">{firstTrack.title}</span></h2>
-                    <p class="text-xs text-gray-200 min-[84rem]:text-base"><span id="player_author">{firstTrack.artist}</span></p>
+                    <h2 class="text-lg font-bold lg:text-2xl"><span id="player_title">{firstTrack.title}</span></h2>
+                    <p class="text-xs text-gray-200 lg:text-base"><span id="player_author">{firstTrack.artist}</span></p>
                 </div>
             </div>
-            <div class="transport flex justify-around min-[84rem]:row-start-3 min-[84rem]:my-2">
+            <div class="transport flex justify-around lg:row-start-3 lg:my-2">
                 <button id="player_previous" aria-label="Previous track" class="material-symbols-outlined">skip_previous</button>
                 <button id="player_start" class="play-glow" aria-label="Play">
                     <span class="material-symbols-outlined">play_arrow</span>
                 </button>
                 <button id="player_next" aria-label="Next track" class="material-symbols-outlined">skip_next</button>
             </div>
-            <div class="slider-row mt-1 min-[84rem]:mt-3">
+            <div class="slider-row mt-1 lg:mt-3">
                 <span id="current-time">0:00</span>
                 <input type="range" id="seek-bar" aria-label="Track position" value="0"/>
                 <span id="duration">0:00</span>
             </div>
         </div>
     </Card>
-    <Card class="w-full max-w-none! max-md:hidden! h-40 min-[84rem]:h-54 p-0! items-center">
+    <Card class="w-full max-w-none! max-md:hidden! h-40 lg:h-54 p-0! items-center">
         <div class="volume">
             <span id="volume-level">{defaultVolume}%</span>
             <input type="range" id="volume-bar" aria-label="Volume" aria-orientation="vertical" value={defaultVolume}/>
@@ -144,19 +146,25 @@ if (!firstTrack) return null;
             grid-template-columns: minmax(0, 1fr) 3.5rem;
         }
     }
-    @media (min-width: 84rem) {
+    @media (min-width: 64rem) {
         .track-info span { margin-inline: auto; }
         #volume-bar { height: 8rem; }
         .transport button { font-size: 36px; }
         .player {
             width: auto;
+            max-height: calc(100dvh - 3.5rem);
+            grid-template-rows: minmax(0, auto) max-content;
             right: auto;
             left: clamp(.75rem, 50vw - 42rem, 2.5rem);
             bottom: 2.5rem;
             grid-template-columns: 17.5rem 4rem;
-            gap: clamp(.75rem, 50vw - 42rem, 1.5rem);
+            gap: 1rem clamp(.75rem, 50vw - 42rem, 1.5rem);
         }
-
+        #player_art {
+            width: clamp(4rem, 100dvh - 28rem, 12rem);
+            height: auto;
+            aspect-ratio: 1;
+        }
     }
 </style>
 

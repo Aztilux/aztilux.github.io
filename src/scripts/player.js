@@ -75,6 +75,7 @@ function initPlayer() {
     const level = document.getElementById('volume-level');
     const titleLabel = document.getElementById('player_title');
     const artistLabel = document.getElementById('player_author');
+    const trackButtons = document.querySelectorAll('#track-list button');
     trackObserver.disconnect();
     for (const label of [titleLabel, artistLabel]) {
         trackObserver.observe(label);
@@ -111,6 +112,9 @@ function initPlayer() {
             updateScroll(label);
         }
         document.getElementById('player_art').src = cover;
+        document.querySelector('#track-list [aria-current]')?.removeAttribute('aria-current');
+        trackButtons[index].setAttribute('aria-current', 'true');
+        trackButtons[index].scrollIntoView({ block: 'nearest' });
     }
 
     function renderProgress() {
@@ -126,15 +130,25 @@ function initPlayer() {
         if (!audio.paused) playButton.classList.remove('play-glow');
     }
 
-    function changeTrack(step) {
-        const resume = !audio.paused;
-        index = (index + step + tracks.length) % tracks.length;
+    function selectTrack(nextIndex, resume) {
+        if (nextIndex === index) {
+            if (resume && audio.paused) play();
+            return;
+        }
+        index = nextIndex;
         audio.src = tracks[index].src;
         renderTrack();
         renderProgress();
         if (resume) play();
     }
 
+    function changeTrack(step) {
+        selectTrack((index + step + tracks.length) % tracks.length, !audio.paused);
+    }
+
+    trackButtons.forEach((button, i) => {
+        button.onclick = () => selectTrack(i, true);
+    });
     playButton.onclick = () => audio.paused ? play() : audio.pause();
     document.getElementById('player_previous').onclick = () => changeTrack(-1);
     document.getElementById('player_next').onclick = () => changeTrack(1);
