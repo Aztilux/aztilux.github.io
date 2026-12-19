@@ -1,5 +1,6 @@
 import { tracks } from './tracks.js';
 import { loadLyrics, renderLyrics } from './lyrics.js';
+import { setupVisualizer } from './visualizer.js';
 
 export const defaultVolume = 75;
 
@@ -34,6 +35,7 @@ export function setupPlayer() {
     audio.volume = 0.5;
     nativeVolume = audio.volume === 0.5;
     audio.volume = volume / 100;
+    setupVisualizer(audio, getAudioOutput, () => volume / defaultVolume);
 
     // El ancho disponible y el del texto pueden cambiar al cargar la fuente.
     trackObserver = new ResizeObserver(entries => {
@@ -45,19 +47,26 @@ export function setupPlayer() {
     document.addEventListener('astro:page-load', initPlayer);
 }
 
+// El volumen y el visualizador comparten una única fuente durante la navegación.
+function getAudioOutput() {
+    if (!gain && window.AudioContext) {
+        try {
+            const context = new AudioContext();
+            const output = context.createGain();
+            context.createMediaElementSource(audio).connect(output).connect(context.destination);
+            gain = output;
+        } catch (error) {
+            console.warn('Web Audio unavailable:', error);
+        }
+    }
+    return gain;
+}
+
 function applyVolume() {
     audio.muted = volume === 0;
-    if (nativeVolume) {
-        audio.volume = volume / 100;
-    } else if (window.AudioContext) {
-        if (!gain) {
-            const context = new AudioContext();
-            gain = context.createGain();
-            context.createMediaElementSource(audio).connect(gain).connect(context.destination);
-        }
-        gain.gain.value = volume / 100;
-        if (gain.context.state !== 'running') gain.context.resume();
-    }
+    if (nativeVolume) audio.volume = volume / 100;
+    else if (getAudioOutput()) gain.gain.value = volume / 100;
+    if (gain && gain.context.state !== 'running') gain.context.resume();
 }
 
 function formatTime(seconds) {

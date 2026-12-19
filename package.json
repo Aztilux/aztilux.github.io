@@ -11,6 +11,7 @@
   "dependencies": {
     "@tailwindcss/vite": "^4.3.5",
     "astro": "^7.5.2",
+    "d3-shape": "^3.2.1",
     "tailwindcss": "^4.3.5"
   },
   "optionalDependencies": {

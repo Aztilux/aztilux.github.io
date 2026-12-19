@@ -10,6 +10,18 @@ if (!firstTrack) return null;
 ---
 
 <div class={`player fixed z-10 mx-auto grid items-end text-white select-none ${className}`}>
+    <svg id="visualizer" transition:persist="visualizer" aria-hidden="true" viewBox="0 0 100 1000" preserveAspectRatio="none"
+        class="pointer-events-none fixed right-0 top-0 hidden h-dvh lg:motion-safe:block">
+        <defs>
+            <linearGradient id="wave-fill">
+                <stop stop-color="var(--color-lavender)" stop-opacity=".32" />
+                <stop offset="1" stop-color="#9254ed" stop-opacity=".14" />
+            </linearGradient>
+            <path id="wave-shape" />
+        </defs>
+        <use href="#wave-shape" fill="url(#wave-fill)" />
+        <use id="wave-pulse" href="#wave-shape" fill="var(--color-mist)" opacity="0" />
+    </svg>
     <TrackList />
     <Card class="w-full max-w-none! col-start-1 max-md:px-4 md:max-lg:px-6 max-lg:pt-4 max-lg:pb-2 max-lg:min-h-42">
         <div class="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-1 md:gap-x-5 lg:grid-cols-1">
@@ -45,6 +57,10 @@ if (!firstTrack) return null;
 </div>
 
 <style>
+    #visualizer {
+        /* Dejar libre el margen de la tarjeta en escritorios estrechos. */
+        width: min(13vw, 16rem, 100vw - 62rem);
+    }
     .player {
         inset-inline: 0;
         width: calc(100% - 2.5rem);
