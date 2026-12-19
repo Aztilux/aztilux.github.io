@@ -15,5 +15,8 @@
   },
   "optionalDependencies": {
     "@rolldown/binding-linux-x64-gnu": "^1.5.1"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12"
   }
 }

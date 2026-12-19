@@ -20,12 +20,12 @@ import "../styles/global.css";
             </header>
             <nav aria-label="Profile" class="@container mt-7 flex flex-wrap items-center justify-between gap-3">
                 <div class="flex items-center gap-2 @max-[22rem]:w-full @max-[22rem]:justify-center">
-                    <Button href="/about-me">Sobre mi</Button>
-                    <button type="button" disabled title="Photo album (work in progress)" aria-label="Photo album (WIP)"
-                        class="inline-flex min-h-11 items-center gap-2 rounded-full border border-white hover:border-lavender motion-safe:transition-colors px-4 text-sm text-mist">
+                    <Button href="/about-me">About me</Button>
+                    <a href="/album"
+                        class="inline-flex min-h-11 items-center gap-2 rounded-full border border-white hover:border-lavender motion-safe:transition-colors px-4 text-sm text-mist focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white">
                         <i class="fa-regular fa-images" aria-hidden="true"></i>
-                        WIP
-                    </button>
+                        Album
+                    </a>
                 </div>
                 <div class="flex items-center gap-1 @lg:gap-4 @max-[22rem]:w-full @max-[22rem]:justify-center @max-[22rem]:gap-5">
                     <Social href="https://github.com/aztilux" class="fa-brands fa-github">GitHub</Social>

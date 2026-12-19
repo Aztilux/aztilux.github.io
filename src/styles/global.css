@@ -1,7 +1,35 @@
 @import "tailwindcss";
+@source "../pages/*.astro";
 
 @theme {
   --color-lavender: #c4b5fd;
   --color-mist: #ede9fe;
   --color-night: #21143f;
+}
+
+/* Astro intercambia la página sin capturar el vídeo ni el reproductor. */
+:root:has(:is(.home, .about, .album) > article) {
+  view-transition-name: none;
+}
+
+/* La capa que se mueve no tiene que desenfocar el vídeo en cada fotograma. */
+.card-frame {
+  @apply fixed pointer-events-none rounded-3xl bg-night/65 outline-2 outline-white;
+  transform-origin: top left;
+}
+
+.card-entering {
+  background: transparent;
+  outline-width: 0;
+  box-shadow: none;
+  transition: none;
+}
+
+/* Reservar las celdas y aplazar la carga diferida de las fotos hasta el final. */
+.card-entering .gallery button {
+  @apply bg-night/35;
+}
+
+.card-entering .gallery img {
+  display: none;
 }

@@ -9,6 +9,7 @@ export function musicUrl(file) {
 
 // El audio sobrevive a la navegación de Astro aunque cambien los controles.
 let audio;
+let hasPlayed = false;
 let nativeVolume;
 let trackObserver;
 let index = 0;
@@ -144,7 +145,8 @@ function initPlayer() {
     function renderPlayback() {
         playButton.setAttribute('aria-label', audio.paused ? 'Play' : 'Pause');
         playIcon.textContent = audio.paused ? 'play_arrow' : 'pause';
-        if (!audio.paused) playButton.classList.remove('play-glow');
+        if (!audio.paused) hasPlayed = true;
+        playButton.classList.toggle('play-glow', !hasPlayed);
     }
 
     function selectTrack(nextIndex, resume) {

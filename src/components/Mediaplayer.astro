@@ -11,24 +11,24 @@ if (!firstTrack) return null;
 
 <div class={`player fixed z-10 mx-auto grid items-end text-white select-none ${className}`}>
     <TrackList />
-    <Card class="w-full max-w-none! col-start-1 md:max-lg:h-40 max-lg:px-4 max-lg:pt-4 max-lg:pb-2 max-md:min-h-42">
-        <div class="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-1 lg:grid-cols-1">
-            <div class="flex items-center gap-3 lg:block lg:text-center">
+    <Card class="w-full max-w-none! col-start-1 max-md:px-4 md:max-lg:px-6 max-lg:pt-4 max-lg:pb-2 max-lg:min-h-42">
+        <div class="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-1 md:gap-x-5 lg:grid-cols-1">
+            <div class="flex items-center gap-3 md:gap-4 lg:block lg:text-center">
                 <img id="player_art" src={musicUrl(firstTrack.cover)} alt=""
-                    class="size-12 shrink-0 rounded-xl object-cover lg:mx-auto lg:mb-4 lg:size-48"/>
+                    class="size-12 shrink-0 rounded-xl object-cover md:size-19 lg:mx-auto lg:mb-4 lg:size-48"/>
                 <div class="track-info min-w-0 flex-1">
-                    <h2 class="text-xl font-bold md:text-lg lg:text-2xl"><span id="player_title">{firstTrack.title}</span></h2>
-                    <p class="text-sm text-gray-200 md:text-xs lg:text-base"><span id="player_author">{firstTrack.artist}</span></p>
+                    <h2 class="text-xl font-bold md:text-2xl"><span id="player_title">{firstTrack.title}</span></h2>
+                    <p class="text-sm text-gray-200 md:text-base"><span id="player_author">{firstTrack.artist}</span></p>
                 </div>
             </div>
             <div class="transport flex justify-around lg:row-start-3 lg:my-2">
                 <button id="player_previous" aria-label="Previous track" class="material-symbols-outlined">skip_previous</button>
-                <button id="player_start" class="play-glow" aria-label="Play">
+                <button id="player_start" aria-label="Play">
                     <span class="material-symbols-outlined">play_arrow</span>
                 </button>
                 <button id="player_next" aria-label="Next track" class="material-symbols-outlined">skip_next</button>
             </div>
-            <div class="slider-row mt-4 md:mt-1 lg:mt-3">
+            <div class="slider-row mt-4 md:mt-3">
                 <span id="current-time">0:00</span>
                 <input type="range" id="seek-bar" aria-label="Track position" value="0"/>
                 <span id="duration">0:00</span>
@@ -158,6 +158,18 @@ if (!firstTrack) return null;
         .transport button { width: 44px; }
         #player_start { width: 50px; height: 50px; }
         .track-info h2 { font-size: 1.125rem; }
+    }
+    @media (48rem <= width < 64rem) {
+        .transport { gap: .75rem; }
+        .transport button { width: 56px; height: 56px; font-size: 40px; }
+        #player_start { width: 64px; height: 64px; }
+        #player_start span { font-size: 42px; }
+        .slider-row {
+            grid-template-columns: 4ch minmax(0, 1fr) 4ch;
+            font-size: 1rem;
+            gap: 1rem;
+        }
+        #seek-bar { height: 52px; }
     }
     @media (min-width: 64rem) {
         .track-info span { margin-inline: auto; }

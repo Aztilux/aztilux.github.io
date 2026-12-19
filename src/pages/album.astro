@@ -1,0 +1,107 @@
+---
+import { readdirSync } from 'node:fs';
+import Card from '../components/Card.astro';
+import Layout from '../layouts/Layout.astro';
+import '../styles/global.css';
+
+const photos = readdirSync('public/assets/album', { withFileTypes: true })
+    .filter(file => file.isFile() && /\.(avif|gif|jpe?g|png|webp)$/i.test(file.name))
+    .map(file => file.name)
+    .sort((a, b) => a.localeCompare(b, 'es', { numeric: true }));
+---
+
+<Layout title="Álbum" bodyClass="[&>.player]:hidden">
+    <main class="album flex h-full items-center text-white" lang="es">
+        <Card class="h-[92%] w-[80%] max-lg:w-full max-lg:h-[95%] max-md:max-w-[calc(100%-1.75rem)] max-md:p-4 transition-[outline-color,box-shadow]">
+            <header class="mb-4 flex items-center justify-between sm:mb-6">
+                <h1 class="linear-wipe text-3xl font-bold sm:text-4xl">Album</h1>
+                <a href="/" aria-label="Volver al inicio" class="grid size-11 place-items-center rounded-full hover:text-lavender">
+                    <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                        <path d="M20 12H4m8-8-8 8 8 8" />
+                    </svg>
+                </a>
+            </header>
+            <div class="gallery grid min-h-0 flex-1 overflow-y-auto">
+                {photos.map((file, index) => (
+                    <button type="button" aria-label={`Ampliar foto ${index + 1}`} aria-haspopup="dialog"
+                        class="group min-h-0 cursor-pointer overflow-hidden rounded-xl focus-visible:outline-2 focus-visible:-outline-offset-2">
+                        <img src={`/assets/album/${encodeURIComponent(file)}`} alt={`Foto ${index + 1}`} loading="lazy"
+                            class="size-full object-cover motion-safe:transition-transform motion-safe:group-hover:scale-105" />
+                    </button>
+                ))}
+            </div>
+            <template id="empty-photo">
+                <div aria-hidden="true" class="rounded-xl bg-night/35"></div>
+            </template>
+        </Card>
+    </main>
+
+    <dialog id="viewer" lang="es" aria-label="Foto ampliada" class="m-auto max-h-none max-w-none bg-transparent backdrop:bg-black/90">
+        <img alt="" class="h-dvh w-screen object-contain" />
+        <form method="dialog" class="absolute top-4 right-4">
+            <button aria-label="Cerrar" class="grid size-12 cursor-pointer place-items-center rounded-full bg-night/80 text-white hover:text-lavender">
+                <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <path d="m5 5 14 14M19 5 5 19" />
+                </svg>
+            </button>
+        </form>
+    </dialog>
+</Layout>
+
+<style>
+    .gallery {
+        --columns: 2;
+        --gap: clamp(.625rem, 1.2vw, 1.25rem);
+        gap: var(--gap);
+        grid-template-columns: repeat(var(--columns), minmax(0, 1fr));
+        grid-auto-rows: calc((100% + var(--gap)) / var(--rows, 4) - var(--gap));
+        scrollbar-width: thin;
+        scrollbar-color: var(--color-lavender) transparent;
+    }
+    .gallery[data-scroll] {
+        padding-inline-end: var(--gap);
+    }
+    @media (width >= 40rem) {
+        .gallery { --columns: 3; }
+    }
+    @media (width >= 64rem) {
+        .gallery { --columns: 4; }
+    }
+</style>
+
+<script>
+    document.addEventListener('astro:page-load', () => {
+        const gallery = document.querySelector<HTMLElement>('.gallery');
+        const placeholder = document.querySelector<HTMLTemplateElement>('#empty-photo');
+        const viewer = document.querySelector<HTMLDialogElement>('#viewer');
+        const fullPhoto = viewer?.querySelector('img');
+        if (!gallery || !placeholder || !viewer || !fullPhoto) return;
+
+        const photos = gallery.querySelectorAll('button');
+        for (const button of photos) {
+            button.onclick = () => {
+                const photo = button.querySelector('img')!;
+                fullPhoto.src = photo.src;
+                fullPhoto.alt = photo.alt;
+                viewer.showModal();
+            };
+        }
+
+        // Ajustar filas completas al espacio disponible sin que los huecos generen scroll.
+        const observer = new ResizeObserver(() => {
+            const style = getComputedStyle(gallery);
+            const columns = Number(style.getPropertyValue('--columns'));
+            const gap = parseFloat(style.columnGap);
+            const width = (gallery.offsetWidth - (columns - 1) * gap) / columns;
+            const rows = Math.max(1, Math.ceil((gallery.clientHeight + gap) / (width * 9 / 16 + gap)));
+            gallery.style.setProperty('--rows', String(rows));
+            gallery.toggleAttribute('data-scroll', photos.length > columns * rows);
+
+            const count = Math.max(photos.length, columns * rows);
+            while (gallery.childElementCount > count) gallery.lastElementChild!.remove();
+            while (gallery.childElementCount < count) gallery.append(placeholder.content.cloneNode(true));
+        });
+        observer.observe(gallery);
+        document.addEventListener('astro:before-swap', () => observer.disconnect(), { once: true });
+    });
+</script>
