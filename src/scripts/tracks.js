@@ -1,5 +1,12 @@
 export const tracks = [
     {
+        title: 'True Love',
+        artist: 'Carrion y Saske',
+        src: 'True Love.mp3',
+        cover: 'True Love.jpg',
+        lyrics: 'True Love.lrc',
+    },
+    {
         title: 'Everlong',
         artist: 'Foo Fighters',
         src: 'Everlong.mp3',
@@ -25,13 +32,6 @@ export const tracks = [
         src: 'Trance.mp3',
         cover: 'Trance.jpg',
         lyrics: 'Trance.lrc',
-    },
-    {
-        title: 'True Love',
-        artist: 'Carrion y Saske',
-        src: 'True Love.mp3',
-        cover: 'True Love.jpg',
-        lyrics: 'True Love.lrc',
     },
     {
         title: 'I really want to stay at your house',
