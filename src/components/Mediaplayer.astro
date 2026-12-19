@@ -61,6 +61,20 @@ if (!firstTrack) return null;
         /* Dejar libre el margen de la tarjeta en escritorios estrechos. */
         width: min(13vw, 16rem, 100vw - 62rem);
     }
+    @media (width < 64rem) and (prefers-reduced-motion: no-preference) {
+        :global(.home) ~ .player #visualizer {
+            display: block;
+            /* Al girar la onda, el ancho limita cuánto baja hacia la tarjeta. */
+            width: clamp(.625rem, 50svh - 15.5rem, min(12svh, 7rem));
+            height: 100vw;
+            transform-origin: top right;
+            transform: rotate(-90deg) scaleY(-1);
+
+            @media (width >= 40rem) and (height < 31rem) {
+                width: clamp(.625rem, 50svh - 9.5rem, 12svh);
+            }
+        }
+    }
     .player {
         inset-inline: 0;
         width: calc(100% - 2.5rem);

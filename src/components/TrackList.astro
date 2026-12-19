@@ -5,7 +5,7 @@ import { musicUrl } from '../scripts/player.js';
 ---
 
 <Card class="max-lg:hidden! w-full max-w-none! min-h-0 self-stretch p-3!">
-    <ol id="track-list" aria-label="Playlist" class="overflow-y-auto overscroll-contain">
+    <ol id="track-list" aria-label="Playlist" class="overflow-y-auto overscroll-contain scrollbar-lavender">
         {tracks.map(({ title, artist, cover }, i) => (
             <li>
                 <button type="button" aria-current={i === 0 ? 'true' : undefined}
@@ -26,21 +26,6 @@ import { musicUrl } from '../scripts/player.js';
     ol {
         max-height: 10rem;
         padding-inline-end: .625rem;
-        scrollbar-width: thin;
-        scrollbar-color: color-mix(in srgb, var(--color-lavender) 45%, transparent) transparent;
-    }
-    @supports selector(::-webkit-scrollbar) {
-        ol {
-            scrollbar-width: auto;
-            scrollbar-color: auto;
-        }
-        ol::-webkit-scrollbar { width: 6px; }
-        ol::-webkit-scrollbar-track { margin-block: 4px; }
-        ol::-webkit-scrollbar-thumb {
-            border-radius: 6px;
-            background: color-mix(in srgb, var(--color-lavender) 45%, transparent);
-        }
-        ol::-webkit-scrollbar-thumb:hover { background: var(--color-lavender); }
     }
     button[aria-current] {
         background: rgb(255 255 255 / 10%);

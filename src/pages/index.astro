@@ -8,12 +8,12 @@ import "../styles/global.css";
 ---
 
 <Layout title="Home">
-    <div class="home absolute w-full h-full grid grid-rows-[2fr_1fr] grid-cols-1 lg:flex lg:pl-[max(0px,85rem-100vw)] items-center justify-center gap-4">
-        <Card class="mt-10 lg:mt-0 w-150 max-sm:px-5 max-sm:py-6 transition-[outline-color,box-shadow]">
+    <div class="home absolute w-full h-full lg:pl-[max(0px,85rem-100vw)] items-center">
+        <Card class="w-150 max-sm:px-5 max-sm:py-6 transition-[outline-color,box-shadow]">
             <header class="flex items-center justify-between gap-3">
                 <div>
                     <h1 class="text-5xl sm:text-6xl tracking-tight font-bold linear-wipe">Azti</h1>
-                    <p class="mt-2 text-sm sm:text-base text-mist text-balance">hi i love purple and music</p>
+                    <p class="mt-2 text-sm sm:text-base text-white text-balance">hi i love purple and music</p>
                 </div>
                 <img src="/assets/azti.png" alt="" width="545" height="458"
                     class="w-2/5 max-w-42 shrink-0 -my-3 sm:-my-5" />
@@ -45,15 +45,6 @@ import "../styles/global.css";
         .vrchat {
             background: currentColor;
             mask: url('/assets/vrchat.png') center / contain no-repeat luminance;
-        }
-        @media (width < 48rem) and (height < 40rem) {
-            .home {
-                height: calc(100% - 12rem);
-                grid-template-rows: auto;
-                overflow-y: auto;
-                padding-block: .75rem;
-            }
-            .home > :global(article) { margin-top: 0; padding-block: 1.25rem; }
         }
         /* En horizontal, reservar sitio para las letras y el reproductor. */
         @media (25rem <= width < 64rem) and (height < 31rem) {

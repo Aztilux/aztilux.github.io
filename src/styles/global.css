@@ -7,6 +7,25 @@
   --color-night: #21143f;
 }
 
+.scrollbar-lavender {
+  --scroll-thumb: color-mix(in srgb, var(--color-lavender) 45%, transparent);
+  scrollbar-width: thin;
+  scrollbar-color: var(--scroll-thumb) transparent;
+
+  @supports selector(::-webkit-scrollbar) {
+    scrollbar-width: auto;
+    scrollbar-color: auto;
+
+    &::-webkit-scrollbar { width: 6px; }
+    &::-webkit-scrollbar-track { margin-block: 4px; }
+    &::-webkit-scrollbar-thumb {
+      border-radius: 6px;
+      background: var(--scroll-thumb);
+    }
+    &::-webkit-scrollbar-thumb:hover { background: var(--color-lavender); }
+  }
+}
+
 /* Astro intercambia la página sin capturar el vídeo ni el reproductor. */
 :root:has(:is(.home, .about, .album) > article) {
   view-transition-name: none;
