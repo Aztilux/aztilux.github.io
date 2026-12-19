@@ -1,17 +1,17 @@
 export const tracks = [
     {
-        title: 'True Love',
-        artist: 'Carrion y Saske',
-        src: 'True Love.mp3',
-        cover: 'True Love.jpg',
-        lyrics: 'True Love.lrc',
-    },
-    {
         title: 'Everlong',
         artist: 'Foo Fighters',
         src: 'Everlong.mp3',
         cover: 'Everlong.jpg',
         lyrics: 'Everlong.lrc',        
+    },    
+    {
+        title: 'True Love',
+        artist: 'Carrion y Saske',
+        src: 'True Love.mp3',
+        cover: 'True Love.jpg',
+        lyrics: 'True Love.lrc',
     },
     {
         title: 'Lost in translation',
