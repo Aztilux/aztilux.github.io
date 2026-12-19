@@ -11,7 +11,6 @@ export function musicUrl(file) {
 let audio;
 let nativeVolume;
 let trackObserver;
-let mobile;
 let index = 0;
 let volume = defaultVolume;
 let previousVolume = defaultVolume;
@@ -42,14 +41,7 @@ export function setupPlayer() {
         }
     });
 
-    // Incluir los teléfonos en horizontal aunque superen el ancho de móvil.
-    mobile = window.matchMedia('(width < 48rem), (pointer: coarse) and (height < 30rem)');
-    mobile.addEventListener('change', updateLyrics);
     document.addEventListener('astro:page-load', initPlayer);
-}
-
-function updateLyrics() {
-    loadLyrics(mobile.matches ? undefined : tracks[index]?.lyrics, audio);
 }
 
 function applyVolume() {
@@ -127,8 +119,8 @@ function initPlayer() {
     }
 
     function renderTrack() {
-        const { title, artist, cover } = tracks[index];
-        updateLyrics();
+        const { title, artist, cover, lyrics } = tracks[index];
+        loadLyrics(lyrics, audio);
         titleLabel.textContent = title;
         artistLabel.textContent = artist;
         for (const label of [titleLabel, artistLabel]) {

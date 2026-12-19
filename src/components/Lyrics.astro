@@ -18,6 +18,21 @@
         @media (width < 64rem) {
             grid-template-rows: 0 minmax(0, 1fr) 4.5rem;
 
+            /* En About, mostrar las letras dentro del borde de la tarjeta. */
+            @media (height >= 32rem) {
+                &.about > article {
+                    grid-area: 2 / 1 / 4;
+                }
+                &.about:has(> #lyrics:not(:empty)) > article {
+                    padding-bottom: 4.5rem;
+                }
+            }
+            &.about > #lyrics {
+                grid-column: 1;
+                z-index: 11;
+                max-width: 86%;
+            }
+
             &.home {
                 height: calc(100% - 12rem);
                 padding-block: .75rem 0;
@@ -58,6 +73,9 @@
         pointer-events: none;
     }
     #lyrics span { grid-area: 1 / 1; }
+    @media (width < 24rem) {
+        #lyrics:not([hidden]) { font-size: .875rem; }
+    }
     @media (prefers-reduced-motion: no-preference) {
         #lyrics span { animation: lyric-enter 260ms ease-out both; }
         #lyrics .leaving { animation: lyric-leave 220ms ease-out both; }

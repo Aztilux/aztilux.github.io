@@ -35,7 +35,7 @@ if (!firstTrack) return null;
             </div>
         </div>
     </Card>
-    <Card class="w-full max-w-none! max-md:hidden! h-40 lg:h-54 p-0! items-center">
+    <Card class="w-full max-w-none! max-lg:hidden! h-54 p-0! items-center">
         <div class="volume">
             <span id="volume-level">{defaultVolume}%</span>
             <input type="range" id="volume-bar" aria-label="Volume" aria-orientation="vertical" value={defaultVolume}/>
@@ -46,7 +46,8 @@ if (!firstTrack) return null;
 
 <style>
     .player {
-        width: min(90%, 28rem);
+        inset-inline: 0;
+        width: calc(100% - 2.5rem);
         grid-template-columns: minmax(0, 1fr);
         gap: .75rem;
     }
@@ -140,8 +141,7 @@ if (!firstTrack) return null;
     :is(button, input):focus-visible { outline: 2px solid white; }
     @media (width < 48rem) {
         .player {
-            inset-inline: 0;
-            width: min(100% - 1.75rem, 30rem);
+            width: calc(100% - 1.75rem);
         }
         #player_art {
             width: clamp(2.75rem, 25vw - 2.25rem, 4rem);
@@ -158,12 +158,6 @@ if (!firstTrack) return null;
         .transport button { width: 44px; }
         #player_start { width: 50px; height: 50px; }
         .track-info h2 { font-size: 1.125rem; }
-    }
-    @media (min-width: 48rem) {
-        .player {
-            width: 32rem;
-            grid-template-columns: minmax(0, 1fr) 3.5rem;
-        }
     }
     @media (min-width: 64rem) {
         .track-info span { margin-inline: auto; }
