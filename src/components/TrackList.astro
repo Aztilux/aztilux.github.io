@@ -1,6 +1,7 @@
 ---
 import Card from './Card.astro';
 import { tracks } from '../scripts/tracks.js';
+import { musicUrl } from '../scripts/player.js';
 ---
 
 <Card class="max-lg:hidden! w-full max-w-none! min-h-0 self-stretch p-3!">
@@ -10,7 +11,7 @@ import { tracks } from '../scripts/tracks.js';
                 <button type="button" aria-current={i === 0 ? 'true' : undefined}
                     title={`${title} — ${artist}`}
                     class="flex h-10 w-full items-center gap-2 rounded-sm px-2 text-left cursor-pointer hover:bg-white/5 focus-visible:outline-2 focus-visible:-outline-offset-2">
-                    <img src={cover} alt="" loading="lazy" class="size-7 shrink-0 rounded-sm object-cover"/>
+                    <img src={musicUrl(cover)} alt="" loading="lazy" class="size-7 shrink-0 rounded-sm object-cover"/>
                     <span class="min-w-0 flex-1">
                         <span class="block truncate text-xs font-bold">{title}</span>
                         <span class="block truncate text-[11px] leading-3.5 text-gray-200">{artist}</span>

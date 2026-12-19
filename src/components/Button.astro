@@ -1,3 +1,6 @@
-<a href={Astro.props.href} class="hover:border-mist hover:bg-lavender hover:text-night transition-colors block md:inline-block w-full mb-1 text-center rounded-lg border-2 border-lavender text-white cursor-pointer p-1">
+<a href={Astro.props.href}
+    class="inline-flex min-h-11 items-center rounded-full bg-mist px-5 text-sm font-bold text-night
+           hover:bg-lavender motion-safe:transition-colors
+           focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white">
     <slot />
 </a>

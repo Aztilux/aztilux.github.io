@@ -1,7 +1,8 @@
 ---
 import Card from './Card.astro';
 import TrackList from './TrackList.astro';
-import { tracks, defaultVolume } from '../scripts/tracks.js';
+import { tracks } from '../scripts/tracks.js';
+import { defaultVolume, musicUrl } from '../scripts/player.js';
 
 const { class: className } = Astro.props;
 const [firstTrack] = tracks;
@@ -13,7 +14,7 @@ if (!firstTrack) return null;
     <Card class="w-full max-w-none! col-start-1 md:max-lg:h-40 max-lg:px-4 max-lg:pt-4 max-lg:pb-2 max-md:min-h-42">
         <div class="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-1 lg:grid-cols-1">
             <div class="flex items-center gap-3 lg:block lg:text-center">
-                <img id="player_art" src={firstTrack.cover} alt=""
+                <img id="player_art" src={musicUrl(firstTrack.cover)} alt=""
                     class="size-12 shrink-0 rounded-xl object-cover lg:mx-auto lg:mb-4 lg:size-48"/>
                 <div class="track-info min-w-0 flex-1">
                     <h2 class="text-xl font-bold md:text-lg lg:text-2xl"><span id="player_title">{firstTrack.title}</span></h2>
@@ -186,4 +187,7 @@ if (!firstTrack) return null;
     }
 </style>
 
-<script src="../scripts/player.js"></script>
+<script>
+    import { setupPlayer } from '../scripts/player.js';
+    setupPlayer();
+</script>

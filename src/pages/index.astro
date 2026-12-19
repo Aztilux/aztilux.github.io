@@ -1,5 +1,6 @@
 ---
 import Card from '../components/Card.astro';
+import Lyrics from '../components/Lyrics.astro';
 import Layout from '../layouts/Layout.astro';
 import Social from '../components/Social.astro';
 import Button from '../components/Button.astro';
@@ -7,22 +8,44 @@ import "../styles/global.css";
 ---
 
 <Layout title="Home">
-    <div class="home absolute w-full h-full grid grid-rows-[2fr_1fr] grid-cols-1 lg:flex lg:pl-[max(0px,85rem_-_100vw)] items-center justify-center gap-4">
-        <Card class="mt-10 lg:mt-0 w-full h-auto lg:flex-initial lg:h-auto lg:w-150">
-            <h1 class="text-5xl font-bold text-white linear-wipe">Azti</h1>
-            <p class="text-2xl text-white mb-4 wrap-break-word">Helloooo</p>
-            <div class="block md:flex justify-center mt-4 gap-2">
-                <Button href="/about-me">About me</Button>
-                <Button>WIP</Button>
-            </div>
-            <div class="socials flex text-white text-[50px] gap-4 mt-4 justify-center">
-                <Social href="https://github.com/aztilux" class="fa-brands fa-github" />
-                <Social href="https://discordapp.com/users/974396088482152478" class="fa-brands fa-discord" />
-            </div>
+    <div class="home absolute w-full h-full grid grid-rows-[2fr_1fr] grid-cols-1 lg:flex lg:pl-[max(0px,85rem-100vw)] items-center justify-center gap-4">
+        <Card class="mt-10 lg:mt-0 w-150 max-sm:px-5 max-sm:py-6 transition-[outline-color,box-shadow]">
+            <header class="flex items-center justify-between gap-3">
+                <div>
+                    <h1 class="text-5xl sm:text-6xl tracking-tight font-bold linear-wipe">Azti</h1>
+                    <p class="mt-2 text-sm sm:text-base text-mist text-balance">Fan #1 del morado y la musica</p>
+                </div>
+                <img src="/assets/azti.png" alt="" width="545" height="458"
+                    class="w-2/5 max-w-42 shrink-0 -my-3 sm:-my-5" />
+            </header>
+            <nav aria-label="Profile" class="@container mt-7 flex flex-wrap items-center justify-between gap-3">
+                <div class="flex items-center gap-2 @max-[22rem]:w-full @max-[22rem]:justify-center">
+                    <Button href="/about-me">Sobre mi</Button>
+                    <button type="button" disabled title="Photo album (work in progress)" aria-label="Photo album (WIP)"
+                        class="inline-flex min-h-11 items-center gap-2 rounded-full border border-lavender/60 px-4 text-sm text-mist">
+                        <i class="fa-regular fa-images" aria-hidden="true"></i>
+                        WIP
+                    </button>
+                </div>
+                <div class="flex items-center gap-1 @min-[32rem]:gap-4 @max-[22rem]:w-full @max-[22rem]:justify-center @max-[22rem]:gap-5">
+                    <Social href="https://github.com/aztilux" class="fa-brands fa-github">GitHub</Social>
+                    <Social href="https://discordapp.com/users/974396088482152478" class="fa-brands fa-discord">Discord</Social>
+                    <Social href="https://vrchat.com/home/user/usr_9a7d89d8-1088-46b1-812d-6e8fd6b9cb34">
+                        <span slot="icon" class="vrchat size-8 @min-[32rem]:size-7" aria-hidden="true"></span>
+                        VRChat
+                    </Social>
+                </div>
+            </nav>
         </Card>
+        <Lyrics />
     </div>
 
     <style>
+        /* https://assets.vrchat.com/www/favicons/favicon-48x48.png */
+        .vrchat {
+            background: currentColor;
+            mask: url('/assets/vrchat.png') center / contain no-repeat luminance;
+        }
         @media (width < 48rem) and (height < 40rem) {
             .home {
                 height: calc(100% - 12rem);
@@ -31,6 +54,17 @@ import "../styles/global.css";
                 padding-block: .75rem;
             }
             .home > :global(article) { margin-top: 0; padding-block: 1.25rem; }
+        }
+        /* En horizontal, reservar sitio para las letras y el reproductor. */
+        @media (25rem <= width < 64rem) and (height < 31rem) {
+            .home > :global(article) {
+                flex-direction: row;
+                align-items: center;
+                padding-block: .5rem;
+            }
+            h1 { font-size: 2rem; }
+            header :is(p, img) { display: none; }
+            nav { flex: 1; margin: 0 0 0 1rem; }
         }
         h1, p {
             cursor: default;

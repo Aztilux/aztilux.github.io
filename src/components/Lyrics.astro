@@ -1,0 +1,71 @@
+<div id="lyrics" transition:persist hidden></div>
+
+<style is:global>
+    /* Reservar el mismo espacio entre versos para que la tarjeta no salte. */
+    div:has(> #lyrics:not([hidden])) {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-rows: 1fr auto minmax(5rem, 1fr);
+        gap: 0;
+
+        & > article {
+            grid-row: 2;
+            max-height: calc(100dvh - 6rem);
+            overflow-y: auto;
+            justify-content: safe center;
+        }
+
+        @media (width < 64rem) {
+            grid-template-rows: 0 minmax(0, 1fr) 4.5rem;
+
+            &.home {
+                height: calc(100% - 12rem);
+                padding-block: .75rem 0;
+                grid-template-rows: 1fr auto minmax(4.5rem, 1fr);
+            }
+            &.home > article {
+                margin-top: 0;
+                max-height: calc(100dvh - 17.25rem);
+            }
+        }
+        @media (width < 64rem) and (height < 40rem) {
+            &.home > article { padding-block: .5rem; }
+            &.home .socials {
+                margin-top: .5rem;
+                font-size: 2.5rem;
+            }
+        }
+        @media (width < 64rem) and (height < 32rem) {
+            /* En horizontal, desplazar la tarjeta entera sin comprimir el texto. */
+            & > article { padding-block: .5rem; }
+            & > article > div { flex: none; }
+        }
+    }
+    #lyrics:not([hidden]) {
+        display: grid;
+        grid-row: 3;
+        place-items: center;
+        align-self: stretch;
+        justify-self: center;
+        width: min(94%, 38rem);
+        padding-inline: .5rem;
+        text-align: center;
+        text-wrap: balance;
+        overflow-wrap: anywhere;
+        font: italic 500 clamp(1rem, 2.2vw, 1.375rem)/1.35 "Elms Sans", sans-serif;
+        color: white;
+        text-shadow: 0 1px 4px var(--color-night), 0 2px 12px var(--color-night);
+        pointer-events: none;
+    }
+    #lyrics span { grid-area: 1 / 1; }
+    @media (prefers-reduced-motion: no-preference) {
+        #lyrics span { animation: lyric-enter 260ms ease-out both; }
+        #lyrics .leaving { animation: lyric-leave 220ms ease-out both; }
+    }
+    @keyframes lyric-enter {
+        from { opacity: 0; transform: translateX(2rem); }
+    }
+    @keyframes lyric-leave {
+        to { opacity: 0; transform: translateX(-3rem); }
+    }
+</style>

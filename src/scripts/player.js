@@ -1,8 +1,17 @@
-import { tracks, defaultVolume } from './tracks.js';
+import { tracks } from './tracks.js';
+import { loadLyrics, renderLyrics } from './lyrics.js';
+
+export const defaultVolume = 75;
+
+export function musicUrl(file) {
+    return `/assets/music/${encodeURIComponent(file)}`;
+}
 
 // El audio sobrevive a la navegación de Astro aunque cambien los controles.
-const audio = new Audio();
-audio.preload = 'metadata';
+let audio;
+let nativeVolume;
+let trackObserver;
+let mobile;
 let index = 0;
 let volume = defaultVolume;
 let previousVolume = defaultVolume;
@@ -17,17 +26,31 @@ function updateScroll(label) {
     }
 }
 
-// El ancho disponible y el del texto pueden cambiar al cargar la fuente.
-const trackObserver = new ResizeObserver(entries => {
-    for (const { target } of entries) {
-        updateScroll(target.firstElementChild ?? target);
-    }
-});
+export function setupPlayer() {
+    audio = new Audio();
+    audio.preload = 'metadata';
 
-// Algunos móviles ignoran los cambios en HTMLMediaElement.volume.
-audio.volume = 0.5;
-const nativeVolume = audio.volume === 0.5;
-audio.volume = volume / 100;
+    // Algunos móviles ignoran los cambios en HTMLMediaElement.volume.
+    audio.volume = 0.5;
+    nativeVolume = audio.volume === 0.5;
+    audio.volume = volume / 100;
+
+    // El ancho disponible y el del texto pueden cambiar al cargar la fuente.
+    trackObserver = new ResizeObserver(entries => {
+        for (const { target } of entries) {
+            updateScroll(target.firstElementChild ?? target);
+        }
+    });
+
+    // Incluir los teléfonos en horizontal aunque superen el ancho de móvil.
+    mobile = window.matchMedia('(width < 48rem), (pointer: coarse) and (height < 30rem)');
+    mobile.addEventListener('change', updateLyrics);
+    document.addEventListener('astro:page-load', initPlayer);
+}
+
+function updateLyrics() {
+    loadLyrics(mobile.matches ? undefined : tracks[index]?.lyrics, audio);
+}
 
 function applyVolume() {
     audio.muted = volume === 0;
@@ -105,13 +128,14 @@ function initPlayer() {
 
     function renderTrack() {
         const { title, artist, cover } = tracks[index];
+        updateLyrics();
         titleLabel.textContent = title;
         artistLabel.textContent = artist;
         for (const label of [titleLabel, artistLabel]) {
             label.classList.remove('scrolling');
             updateScroll(label);
         }
-        document.getElementById('player_art').src = cover;
+        document.getElementById('player_art').src = musicUrl(cover);
         document.querySelector('#track-list [aria-current]')?.removeAttribute('aria-current');
         trackButtons[index].setAttribute('aria-current', 'true');
         trackButtons[index].scrollIntoView({ block: 'nearest' });
@@ -122,6 +146,7 @@ function initPlayer() {
         elapsed.textContent = formatTime(audio.currentTime);
         duration.textContent = formatTime(total);
         seekBar.value = total ? (audio.currentTime / total) * 100 : 0;
+        renderLyrics(audio);
     }
 
     function renderPlayback() {
@@ -136,7 +161,7 @@ function initPlayer() {
             return;
         }
         index = nextIndex;
-        audio.src = tracks[index].src;
+        audio.src = musicUrl(tracks[index].src);
         renderTrack();
         renderProgress();
         if (resume) play();
@@ -155,17 +180,16 @@ function initPlayer() {
     seekBar.oninput = () => {
         if (Number.isFinite(audio.duration)) {
             audio.currentTime = (seekBar.valueAsNumber / 100) * audio.duration;
+            renderLyrics(audio);
         }
     };
 
     audio.onplay = audio.onpause = renderPlayback;
-    audio.ontimeupdate = audio.ondurationchange = renderProgress;
+    audio.ontimeupdate = audio.ondurationchange = audio.onended = renderProgress;
 
-    if (!audio.src) audio.src = tracks[index].src;
+    if (!audio.src) audio.src = musicUrl(tracks[index].src);
     renderVolume();
     renderTrack();
     renderProgress();
     renderPlayback();
 }
-
-document.addEventListener('astro:page-load', initPlayer);

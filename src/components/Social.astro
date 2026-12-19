@@ -1,1 +1,9 @@
-<a href={Astro.props.href} target="_blank"><i class={Astro.props.class + ' duration-500 cursor-pointer hover:text-lavender transition-all'}></i></a>
+<a href={Astro.props.href} target="_blank" rel="noopener noreferrer"
+    class="inline-flex min-h-11 min-w-11 items-center justify-center gap-2 rounded-lg text-sm text-mist
+           hover:text-lavender motion-safe:transition-colors
+           focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white">
+    <slot name="icon">
+        <i class:list={[Astro.props.class, "text-2xl @min-[32rem]:text-xl"]} aria-hidden="true"></i>
+    </slot>
+    <span class="@max-[32rem]:sr-only"><slot /></span>
+</a>
